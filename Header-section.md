@@ -1,4 +1,4 @@
-# Header section
+# Overview
 
 Elmer Solver Manual listed 11 sections which can be used in SIF. However, Header section is very different from others as:
 - Header section should be the first section in SIF. 
