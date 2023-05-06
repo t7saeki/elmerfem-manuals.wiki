@@ -10,7 +10,7 @@ Elmer Solver Manual listed 11 sections which can be used in SIF. However, Header
 - Keyword commands of Header section do not include equal sign. 
 - Keyword commands of Header section can be written before Header section without inline format.
 
-These are due to the parse process by ElmerSolver (more specifically, LoadInputFile function in [ModelDescription.F90](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/ModelDescription.F90) ) and that's why there are some test SIFs which start with `CHECK KEYWORDS "Warn"`. (For example, https://github.com/ElmerCSC/elmerfem/blob/devel/fem/tests/1dtests/1d.sif.) 
+These are due to the parse process by ElmerSolver (more specifically, LoadInputFile function in [ModelDescription.F90](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/ModelDescription.F90) ) and that's why there are some test SIFs which start with `Check Keywords "Warn"`. (For example, https://github.com/ElmerCSC/elmerfem/blob/devel/fem/tests/1dtests/1d.sif.) 
 
 Run Control section is not listed in the Elmer Solver Manual, but is useful to run multiple simulations changing parameters as discuss in https://www.elmerfem.org/forum/viewtopic.php?t=7069.
 
