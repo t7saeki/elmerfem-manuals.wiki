@@ -2,7 +2,7 @@
 
 Elmer Solver Manual listed 11 sections which can be used in SIF. However, Header section is very different from others as:
 - Header section should be the first section in SIF. 
-- Keyword commands of Header section do not include equal sign. 
+- Keyword commands of Header section do not include equal sign.
 - Keyword commands of Header section can be written before Header section without inline format.
 
 These are due to the parse process by ElmerSolver (more specifically, LoadInputFile function in [ModelDescription.F90](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/ModelDescription.F90) ) and that's why there are some test SIFs which start with `CHECK KEYWORDS "Warn"`. (For example, https://github.com/ElmerCSC/elmerfem/blob/devel/fem/tests/1dtests/1d.sif.) 
@@ -116,7 +116,7 @@ End
 
 **Description**
 
-Elmer mesh data consist of four or five files - _mesh.feader_, _mesh.nodes_, _mesh elements_, _mesh.body_ (and _mesh.names_, optionally). These files must be located in one directory. This command specifies the directory by using two strings _directory1_ and _directory2_ as _directory1_/_directory2_. Both absolute path and relative path are available. 
+Elmer mesh data consist of four or five files - _mesh.feader_, _mesh.nodes_, _mesh elements_, _mesh.body_ (and _mesh.names_, optionally). These files must be located in one directory. This command specifies the directory by using two strings _directory1_ and _directory2_ as _directory1_/_directory2_.
 
 **Note:** _directory1_ and _directory2_ should be double-quoted, otherwise these are converted to lowercase by ElmerSolver and may cause problems in OSs where file path is case-sensitive.
 
@@ -145,9 +145,9 @@ End
 
 **Description**
 
-Users may want to reuse a certain part of a SIF file (SIF contents, here) for other simulations. This can be achieved by storing the SIF contents as another file then insert the contents into other SIFs by using _Include_ keyword. The _Include Path_ keyword specifies the directory where the SIF contents are stored. Both absolute path and relative path are accepted.
+Users may want to reuse a certain part of a SIF file (SIF contents, here) for other simulations. This can be achieved by storing the SIF contents as another file then insert the contents into other SIFs by using _Include_ keyword. The _Include Path_ keyword specifies the directory where the SIF contents are stored. 
 
-**Note:** _directory_ should be double-quoted, otherwise these are converted to lowercase by ElmerSolver and may cause problems in OSs where file path is case-sensitive.
+**Note:** _directory_ should be double-quoted, otherwise it is converted to lowercase by ElmerSolver and may cause problems in OSs where file path is case-sensitive.
 
 -----
 
@@ -174,7 +174,7 @@ End
 
 **Description**
 
-This keyword specifies the directory to store simulation results. Both absolute path and relative path are available. If the specified directory does not exist, ElmerSolver creates the directory when its parent directory exists.(If the parent directory does not exist, ElmerSolver fails to create the directory.)
+This keyword specifies the directory to store simulation results. If the specified directory does not exist, ElmerSolver creates the directory when its parent directory exists.(If the parent directory does not exist, ElmerSolver fails to create the directory.)
 
 If the Result directory is not specified in SIF, simulation results are stored in Mesh directory which is specified by [Mesh DB](/header--mesh_db.md).
 
