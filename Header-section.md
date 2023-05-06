@@ -36,7 +36,7 @@ Header
 
 | Name | Description 
 |---|---
-| [Check Keywords](#check-keyword) | specifies how ElmerSolver behaves when parsing keywords which are not listed in SOLVER.KEYWORDS. 
+| [Check Keywords](#check-keywords) | specifies how ElmerSolver behaves when parsing keywords which are not listed in SOLVER.KEYWORDS. 
 | [Mesh DB](#mesh-db) | specifies the directory where Elmer mesh files are located.
 | [Include Path](#include-path) | specifies path to SIF contents to be included. 
 | [Results Directory](#results-directory) | specifies the directory to store sumulation results.
