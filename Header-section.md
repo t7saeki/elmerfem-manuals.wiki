@@ -54,7 +54,7 @@ Header
 ## Check Keywords
 specifies how ElmerSolver behaves when parsing keywords which are not listed in SOLVER.KEYWORDS.
 
-**Syntax**
+#### Syntax
 > Check Keywords _string_
 
 _string_: one from the list below. The default value is "Warn".
@@ -64,14 +64,14 @@ _string_: one from the list below. The default value is "Warn".
  - "Silent"
  - "Ignore"
 
-**Examples**
+#### Examples
 ```
 Header 
   Check Keywords "Warn"
 End
 ```
 
-**Description**
+#### Description
 
 Usually, each keyword command in SIF must specify the data type like `Density = Real 1000.0`, otherwise ElmerSolver stops with an error. However, for the convenience of users, the data type can be omitted in SIF when the keyword is listed in SOLVER.KEYWORDS file with its data type. `Check Keywords` provides options for ElmerSolver's behavior during the keyword checking as listed below.
 
