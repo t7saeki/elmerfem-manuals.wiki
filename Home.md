@@ -1,4 +1,4 @@
 This wiki attempts to explain basic grammer and keywords used in Elmer Solver Input File (SIF). SIF file format is a little ambiguous and sometimes [confusing](https://www.elmerfem.org/forum/viewtopic.php?t=7895). This seems to be due to added keywords for flexibility or easiness while keeping backward compatibility for old SIFs. This wiki is not a part of official documentation, but tries to provide a little more detailed information which was not covered in [Elmer Solver Manual](https://www.nic.funet.fi/index/elmer/doc/ElmerSolverManual.pdf).
 
-+ [Basic grammar](/Basic-grammar)
-+ [Header section](/Header-section)
++ [Basic grammar](./Basic-grammar)
++ [Header section](./Header-section)
