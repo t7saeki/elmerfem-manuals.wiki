@@ -1,5 +1,5 @@
 
-## Structure of SIF
+# Structure of SIF
 As described in Section 2.2 of ElmerSolver Manual,
 
 - SIF is a collection of keyword commands. A keyword command sets the value of the keyword with equal sign. 
@@ -42,13 +42,13 @@ These are due to the parse process by ElmerSolver and that's why there are some 
 
 Run Control section is not listed in the ElmerSolver Manual, but is useful to run multiple simulations changing parameters as discuss in https://www.elmerfem.org/forum/viewtopic.php?t=7069.
 
-## Case-sensitivity
+# Case-sensitivity
 
 When Elmer Solver loads a SIF, all the keywords and _String_ values are converted to lowercases (in ReadAndTrim function in [GeneralUtils.F90](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/GeneralUtils.F90)). Therefore, keywords and string values in SIF are case-insensitive. For example, `Simulation Type = "Steady State"` can be replaced with `simulation type = "steady state"` or even `sImuLAtIoN tYPE = "sTEaDY sTATe"`as discussed in https://www.elmerfem.org/forum/viewtopic.php?p=27032#p27032. Because of that, keywords and string values in error messages in solver log file is written in lowercase.
 
 _File_ values are used to specify file or directory, and maintain their letter case when the value is double-quoted. If _File_ values are specified without double-quotation marks, they are also converted to lowercase by ElmerSolver. For example, `Simulation :: Post File = Case.SIF` saves the simulation result in _case.sif_ while `Simulation :: Post File = "Case.SIF"` saves the simulation result in _Case.SIF_. (This tricky behavior may cause problems in OSs where file path is case-sensitive.)
 
-## Double quotation marks
+# Double quotation marks
 
 _String_ values are typically double-quoted in SIF, but they work without the double quotation marks. For example, `Simulation Type = "Steady State"` can be replaced with `Simulation Type = Steady State`. 
 _File_ values are also typically double-quoted in SIF. If _File_ values are specified without double-quotation marks, they are converted to lowercase by ElmerSolver as described above.
@@ -58,8 +58,5 @@ On the other hand, MATC expressions always have to be double-quoted like:
 Density = Variable Temperature
   MATC "1000*(1-1.0e-4*(tx-273))"
 ```
-
-## In-line style
-As explained in ElmerSolver Manual, keyword commands can be written with in-line style. For example, writing a line `Body Force 1 :: Heat Source = 1.0` out of sections is equal to writing `Heat Source = 1.0` inside `Body Force 1` section. There are some exception in keyword commands of Header section. For more details, please check [Header section](./Header-section).
 
 
