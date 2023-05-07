@@ -44,9 +44,9 @@ Run Control section is not listed in the Elmer Solver Manual, but is useful to r
 
 # Case-sensitivity
 
-When Elmer Solver loads a SIF, all the keywords and _String_ values are converted to lowercases (in ReadAndTrim function in [GeneralUtils.F90](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/GeneralUtils.F90)). Therefore, keywords and string values in SIFs are case-insensitive. For example, `Simulation Type = "Steady State"` can be replaced with `simulation type = "steady state"` or even `sImuLAtIoN tYPE = "sTEaDY sTATe"`as discussed in https://www.elmerfem.org/forum/viewtopic.php?p=27032#p27032. Because of that, keywords and string values in error messages in solver log file is written in lowercase.
+When Elmer Solver loads a SIF, all the keywords and _String_ values are converted to lowercases (in ReadAndTrim function in [GeneralUtils.F90](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/GeneralUtils.F90)). Therefore, keywords and string values in SIF are case-insensitive. For example, `Simulation Type = "Steady State"` can be replaced with `simulation type = "steady state"` or even `sImuLAtIoN tYPE = "sTEaDY sTATe"`as discussed in https://www.elmerfem.org/forum/viewtopic.php?p=27032#p27032. Because of that, keywords and string values in error messages in solver log file is written in lowercase.
 
-_File_ values are used to specify file or directory, and maintain their letter case when the value is double-quoted. If _File_ values are specified without double-quotation marks, they are also converted to lowercase by ElmerSolver. For example, `Simulation :: Post File = Case.SIF` saves the result in _case.sif_ while `Simulation :: Post File = "Case.SIF"` saves the result in _Case.SIF_. (This tricky behavior may cause problems in OSs where file path is case-sensitive.)
+_File_ values are used to specify file or directory, and maintain their letter case when the value is double-quoted. If _File_ values are specified without double-quotation marks, they are also converted to lowercase by ElmerSolver. For example, `Simulation :: Post File = Case.SIF` saves the simulation result in _case.sif_ while `Simulation :: Post File = "Case.SIF"` saves the simulation result in _Case.SIF_. (This tricky behavior may cause problems in OSs where file path is case-sensitive.)
 
 # Double quotation marks
 
