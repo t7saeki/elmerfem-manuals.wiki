@@ -51,7 +51,7 @@ _File_ values are used to specify file or directory, and maintain their letter c
 # Double quotation marks
 
 _String_ values are typically double-quoted in SIF, but they work without the double quotation marks. For example, `Simulation Type = "Steady State"` can be replaced with `Simulation Type = Steady State`. 
-_File_ values are also typically double-quoted in SIF. If _File_ values are specified without double-quotation marks, they will be converted to lowercase by ElmerSolver as described above.
+_File_ values are also typically double-quoted in SIF. If _File_ values are specified without double-quotation marks, they are converted to lowercase by ElmerSolver as described above.
 
 On the other hand, MATC expressions always have to be double-quoted like:
 ```
