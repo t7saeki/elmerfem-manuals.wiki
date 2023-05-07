@@ -5,7 +5,7 @@ As described in Section 2.2 of Elmer Solver Manual,
 - SIF is a collection of keyword commands. A keyword command sets the value of the keyword with equal sign. 
 - Keyword commands are organized into different sections.
 
-An example of SIF contents is shown below. A section starts with the section name and end with `End` keyword. This example has a section `Simulation` which has three keyword commands.  Each keyword command has same format of `[Keyword] = [Data type] [Value]`. For example, first keyword command sets an integer value of 4 to the keyword `Max Output Level`. Similarly, the second keyword command sets a string value "Cartesian" to the keyword `Coordinate System`.  The third one looks a little different because this keyword `Coordinate Mapping` is an array which has three integer components 1, 2 and 3, but still follows same format. 
+An example of SIF contents is shown below. A section starts with the section name and end with `End` keyword. This example has a section `Simulation` which has three keyword commands.  Each keyword command has same format of `Keyword = Data_type Value`. For example, first keyword command sets an integer value of 4 to the keyword `Max Output Level`. Similarly, the second keyword command sets a string value "Cartesian" to the keyword `Coordinate System`.  The third one looks a little different because this keyword `Coordinate Mapping` is an array which has three integer components 1, 2 and 3, but still follows same format. 
 
 ```
 Simulation
@@ -35,7 +35,7 @@ End
 Elmer Solver Manual listed 11 sections which can be used in SIF. However, Header section is very different from others as:
 - Header section should be the first section in SIF.  
 - Keyword commands of Header section do not include equal sign. 
-- Keyword commands of Header section can be written before Header section without inline format.
+- Keyword commands of Header section can be written before Header section without in-line format.
 - Keyword commands of Header section should not include data type despite the fact that they are not listed in SOLVER.KEYWORDS. If you include data type for these keyword commands, it will end up with an error.
 
 These are due to the parse process by ElmerSolver and that's why there are some test SIFs which start with `Check Keywords "Warn"`. (For example, https://github.com/ElmerCSC/elmerfem/blob/devel/fem/tests/1dtests/1d.sif.)  For more details, please check [Header section](./Header-section).
@@ -58,4 +58,3 @@ On the other hand, MATC expressions always have to be double-quoted like:
 Density = Variable Temperature
   MATC "1000*(1-1.0e-4*(tx-273))"
 ```
-
