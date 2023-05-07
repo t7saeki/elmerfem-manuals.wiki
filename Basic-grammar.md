@@ -5,16 +5,15 @@ As described in Section 2.2 of Elmer Solver Manual,
 - SIF is a collection of keyword commands. A keyword command sets the value of the keyword with equal sign. 
 - Keyword commands are organized into different sections.
 
-Elmer Solver Manual listed 11 sections which can be used in SIF. However, Header section is very different from others as:
-- Header section should be the first section in SIF. 
-- Keyword commands of Header section do not include equal sign. 
-- Keyword commands of Header section can be written before Header section without inline format.
+An example of SIF contents is shown below. A section starts with the section name and end with `End` keyword. This example has a section `Simulation` which has three keyword commands.  Each keyword command has same format of `[Keyword] = [Data type] [Value]`. For example, first keyword command sets an integer value of 4 to the keyword `Max Output Level`. Similarly, the second keyword command sets a string value "Cartesian" to the keyword `Coordinate System`.  The third one looks a little different because this keyword `Coordinate Mapping` is an array which has three integer components 1, 2 and 3, but still follows same format. 
 
-These are due to the parse process by ElmerSolver (more specifically, LoadInputFile function in [ModelDescription.F90](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/ModelDescription.F90) ) and that's why there are some test SIFs which start with `Check Keywords "Warn"`. (For example, https://github.com/ElmerCSC/elmerfem/blob/devel/fem/tests/1dtests/1d.sif.) 
-
-Run Control section is not listed in the Elmer Solver Manual, but is useful to run multiple simulations changing parameters as discuss in https://www.elmerfem.org/forum/viewtopic.php?t=7069.
-
-# Data types
+```
+Simulation
+  Max Output Level = Integer 4
+  Coordinate System = String "Cartesian"
+  Coordinate Mapping(3) = Integer 1 2 3
+End
+```
 
 Elmer Solver Manual listed 5 data types for general use. They are:
 - _Real_
@@ -23,8 +22,25 @@ Elmer Solver Manual listed 5 data types for general use. They are:
 - _String_
 - _File_
 
-Each command in SIF has to specify the data type like `Density = Real 1000.0`, but the data type can be omitted when the keyword is listed in SOLVER.KEYWORDS.
-However, keywords in Header section are unusual as described avobe. They do not need data type when they are used in SIF. If you include type information for these keywords in Header section, it will end up with an error. 
+Each keyword command in SIF must specify the data type as described above, but the data type can be omitted when the keyword is listed in SOLVER.KEYWORDS file. (The location of SOLVER.KEYWORDS depends on your system. It is most likely /usr/local/share/lib/elmersolver in the case of Ubuntu, and Elmer_install_dir\share\elmersolver in Windows.) Because all the three keywords in the previous example are already listed in SOLVER.KEYWORDS, these can be omitted and the example can be reduced as below.
+
+```
+Simulation
+  Max Output Level = 4
+  Coordinate System = "Cartesian"
+  Coordinate Mapping(3) = 1 2 3
+End
+```
+
+Elmer Solver Manual listed 11 sections which can be used in SIF. However, Header section is very different from others as:
+- Header section should be the first section in SIF.  
+- Keyword commands of Header section do not include equal sign. 
+- Keyword commands of Header section can be written before Header section without inline format.
+- Keyword commands of Header section should not include data type despite the fact that they are not listed in SOLVER.KEYWORDS. If you include data type for these keyword commands, it will end up with an error.
+
+These are due to the parse process by ElmerSolver and that's why there are some test SIFs which start with `Check Keywords "Warn"`. (For example, https://github.com/ElmerCSC/elmerfem/blob/devel/fem/tests/1dtests/1d.sif.)  For more details, please check [Header section](./Header-section)
+
+Run Control section is not listed in the Elmer Solver Manual, but is useful to run multiple simulations changing parameters as discuss in https://www.elmerfem.org/forum/viewtopic.php?t=7069.
 
 # Case-sensitivity
 
