@@ -38,7 +38,7 @@ Header
 
 | Name | Description 
 |---|---
-| [Check Keywords](#check-keywords) | specifies how ElmerSolver behaves when parsing keywords which are not listed in [SOLVER.KEYWORDS](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/SOLVER.KEYWORDS). 
+| [Check Keywords](#check-keywords) | specifies how ElmerSolver behaves when parsing keywords which are not listed in SOLVER.KEYWORDS file.
 | [Mesh DB](#mesh-db) | specifies the directory where Elmer mesh files are located.
 | [Include Path](#include-path) | specifies path to SIF contents to be included. 
 | [Results Directory](#results-directory) | specifies the directory to store simulation results.
@@ -52,7 +52,7 @@ Header
 
 
 ## Check Keywords
-specifies how ElmerSolver behaves when parsing keywords which are not listed in [SOLVER.KEYWORDS](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/SOLVER.KEYWORDS).
+specifies how ElmerSolver behaves when parsing keywords which are not listed in SOLVER.KEYWORDS file.
 
 **Syntax**
 > Check Keywords _string_
@@ -73,10 +73,10 @@ End
 
 **Description**
 
-Usually, each keyword command in SIF must specify the data type like `Density = Real 1000.0`, otherwise ElmerSolver stops with an error. However, for the convenience of users, the data type can be omitted in SIF when the keyword is listed in [SOLVER.KEYWORDS](https://github.com/ElmerCSC/elmerfem/blob/devel/fem/src/SOLVER.KEYWORDS) file with its data type. `Check Keywords` provides options for ElmerSolver's behavior during the keyword checking as listed below.
+Usually, each keyword command in SIF must specify the data type like `Density = Real 1000.0`, otherwise ElmerSolver stops with an error. However, for the convenience of users, the data type can be omitted in SIF when the keyword is listed in SOLVER.KEYWORDS with its data type. `Check Keywords` provides options for ElmerSolver's behavior during the keyword checking as listed below.
 
 - **"_Warn_"**: ElmerSolver shows a message when there is a keyword which is not listed in SOLVER.KEYWORDS even if its data type is specified in SIF.
-- **"_Abort_"**:  ElmerSolver stops with an error when there is a keyword which is not listed in SOLVER.KEYWORD even if its data type is specified in SIF. 
+- **"_Abort_"**:  ElmerSolver stops with an error when there is a keyword which is not listed in SOLVER.KEYWORDS even if its data type is specified in SIF. 
 - **"_Silent_"**: ElmerSolver does not show any message even if there is a keyword which is not listed in SOLVER.KEYWORDS.
 - **"_Ignore_"**: ElmerSolver ignores SOLVER.KEYWROD. Therefore, all the keyword commands in SIF except for Header section must specify the data type. 
 
